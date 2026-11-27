@@ -1,25 +1,40 @@
-## Quick Start
+<h1 align="center">AutoClip</h1>
 
-```bash
-# 1) Setup (recommended)
+<p align="center">Find likely scene cuts in a video and export the segments as MP4 files.</p>
+
+<p align="center">
+  <a href="#try-the-sample">Try the sample</a> ·
+  <a href="#tune-the-cuts">Tune the cuts</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
+
+AutoClip samples video frames with OpenCV and marks a cut when the change between sampled frames crosses a threshold. It writes a JSON timeline with start and end times in seconds. Add `--export` to turn those time ranges into separate files.
+
+## Try the sample
+
+From the repository root, set up a Python environment and run AutoClip on the included video.
+
+```sh
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-
-# (Optional) check ffmpeg (required for --export)
-ffmpeg -version
-
-# 2) Run (Generate timeline)
 python -m autoclip.main --input examples/input_videos/sample.mp4 --out clips.json
+```
 
-# 3) Run (Export clips)
+If you have FFmpeg on your PATH, you can also export the segments.
+
+```sh
 python -m autoclip.main --input examples/input_videos/sample.mp4 --out clips.json --export
+```
 
-# 4) Example with parameters
-python -m autoclip.main \
-  --input examples/input_videos/sample.mp4 \
-  --out clips.json \
-  --export \
-  --threshold 35 \
-  --sample-fps 3 \
-  --min-clip-sec 1.5
+The MP4 files go to `examples/outputs/` by default. Use `--outdir` to send them somewhere else.
+
+## Tune the cuts
+
+| Option | What it changes |
+| --- | --- |
+| `--threshold 35` | Raises the change needed to mark a cut. The default is `30`. |
+| `--sample-fps 3` | Compares roughly three frames per second. Higher values can narrow the interval between detected cuts. |
+| `--min-clip-sec 1.5` | Drops segments shorter than 1.5 seconds. The default is one second. |
+
+The detector compares frame brightness changes. Flashes and fast camera motion can also register as cuts.
