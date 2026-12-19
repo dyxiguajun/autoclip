@@ -22,6 +22,9 @@ def main():
     inp = Path(args.input)
     if not inp.exists():
         raise FileNotFoundError(f"Input not found: {inp}")
+    out_path = Path(args.out)
+    if out_path.exists() and out_path.samefile(inp):
+        parser.error("--out must not overwrite the input video")
 
     clips = detect_scene_cuts(
         str(inp),
@@ -30,12 +33,9 @@ def main():
         sample_fps=args.sample_fps,
     )
 
-   
-    out_path = Path(args.out)
     out_path.write_text(json.dumps(clips, indent=2), encoding="utf-8")
     print(f"✅ Wrote {out_path} with {len(clips)} clip(s).")
 
-    
     if args.export:
         outdir = export_clips(str(inp), clips, args.outdir, prefix=args.prefix)
         print(f"🎬 Exported clips to: {outdir}")

@@ -27,6 +27,8 @@ def export_clips(video_path: str, clips: list[dict], outdir: str, prefix: str = 
             continue
 
         out_file = out / f"{prefix}_{i:03d}_{start:.2f}-{end:.2f}.mp4"
+        if out_file.exists() and out_file.samefile(src):
+            raise ValueError(f"Cannot export over the input video: {out_file}")
 
         cmd = [
             "ffmpeg",
