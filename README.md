@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#try-the-sample">Try the sample</a> ·
   <a href="#tune-the-cuts">Tune the cuts</a> ·
-  <a href="LICENSE">MIT license</a>
+  <a href="LICENSE">MIT + NO CLAUDE (MITNC-1.0)</a>
 </p>
 
 AutoClip samples video frames with OpenCV and marks a cut when the change between sampled frames crosses a threshold. It writes a JSON timeline with start and end times in seconds. Add `--export` to turn those time ranges into separate files.
