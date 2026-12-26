@@ -21,20 +21,22 @@ pip install -r requirements.txt
 python -m autoclip.main --input examples/input_videos/sample.mp4 --out clips.json
 ```
 
-If you have FFmpeg on your PATH, you can also export the segments.
+To export the segments, put FFmpeg on your PATH. The exporter uses `libx264` for video and `aac` for audio.
 
 ```sh
 python -m autoclip.main --input examples/input_videos/sample.mp4 --out clips.json --export
 ```
 
-The MP4 files go to `examples/outputs/` by default. Use `--outdir` to send them somewhere else.
+The MP4 files go to `examples/outputs/` by default, with names like `clip_000_0.00-2.00.mp4`. Use `--outdir` to change the folder or `--prefix` to replace `clip` in the filenames.
+
+**Running again?** AutoClip refuses to write the timeline or a clip over the input video, even through a link. Other files with matching names are overwritten. To keep a previous run, choose a new `--out` path and a new `--outdir` or `--prefix`.
 
 ## Tune the cuts
 
 | Option | What it changes |
 | --- | --- |
 | `--threshold 35` | Raises the change needed to mark a cut. The default is `30`. |
-| `--sample-fps 3` | Compares roughly three frames per second. Higher values can narrow the interval between detected cuts. |
+| `--sample-fps 3` | Compares roughly three frames per second (the default). Higher values can narrow the interval between detected cuts. |
 | `--min-clip-sec 1.5` | Drops segments shorter than 1.5 seconds. The default is one second. |
 
 The detector compares frame brightness changes. Flashes and fast camera motion can also register as cuts.
