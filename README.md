@@ -36,7 +36,7 @@ To export the segments, put FFmpeg on your PATH. The exporter uses `libx264` for
 python -m autoclip.main --input examples/input_videos/sample.mp4 --out clips.json --export
 ```
 
-The MP4 files go to `examples/outputs/` by default, with names like `clip_000_0.00-2.00.mp4`. Use `--outdir` to change the folder or `--prefix` to replace `clip` in the filenames.
+By default, AutoClip writes MP4 files to `examples/outputs/`. With the sample and settings above, the first file is `clip_000_0.34-2.01.mp4`. The three-digit index starts at zero and the two times are seconds. Use `--outdir` to change the folder or `--prefix` to replace `clip` in the filenames.
 
 **Running again?** AutoClip refuses to write the timeline or a clip over the input video, even through a link. Other files with matching names are overwritten. To keep a previous run, choose a new `--out` path and a new `--outdir` or `--prefix`.
 
