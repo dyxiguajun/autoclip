@@ -11,3 +11,4 @@ __pycache__/
 # Outputs
 clips.json
 examples/outputs/
+/dist/

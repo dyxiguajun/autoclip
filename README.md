@@ -10,6 +10,10 @@
 
 AutoClip samples video frames with OpenCV and marks a cut when the change between sampled frames crosses a threshold. It writes a JSON timeline with start and end times in seconds. Add `--export` to turn those time ranges into separate files.
 
+## Small source package
+
+Run `python scripts/package.py` in a checkout to build `dist/autoclip-source.zip`. It includes the CLI, license, instructions and dependency list. The sample video stays in the repository. To use the small package, extract it, enter `autoclip`, install the dependencies with `python -m pip install -r requirements.txt`, then run `python -m autoclip.main --input /path/to/video.mp4`. Exporting MP4 clips also requires FFmpeg.
+
 ## Try the sample
 
 From the repository root, set up a Python environment and run AutoClip on the included video.
