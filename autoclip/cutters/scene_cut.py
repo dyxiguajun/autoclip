@@ -21,39 +21,43 @@ def detect_scene_cuts(
     if not cap.isOpened():
         raise RuntimeError(f"Failed to open video: {video_path}")
 
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-    frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-    duration = frame_count / fps if frame_count > 0 else 0.0
+    try:
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+        frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        duration = frame_count / fps if frame_count > 0 else 0.0
 
-    step = max(1, int(round(fps / sample_fps)))
+        step = max(1, int(round(fps / sample_fps)))
 
-    prev_gray = None
-    cuts = [0.0]
+        prev_gray = None
+        cuts = [0.0]
 
-    idx = 0
-    while True:
-        ok, frame = cap.read()
-        if not ok:
-            break
+        idx = 0
+        while True:
+            if not cap.grab():
+                break
 
-        if idx % step != 0:
+            if idx % step != 0:
+                idx += 1
+                continue
+
+            # Decode to a BGR array only for frames used by the detector.
+            ok, frame = cap.retrieve()
+            if not ok:
+                break
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            gray = cv2.resize(gray, (320, 180))  # 降采样提速
+
+            if prev_gray is not None:
+                diff = cv2.absdiff(gray, prev_gray)
+                score = float(np.mean(diff))
+                t = idx / fps
+                if score >= threshold:
+                    cuts.append(t)
+
+            prev_gray = gray
             idx += 1
-            continue
-
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        gray = cv2.resize(gray, (320, 180))  # 降采样提速
-
-        if prev_gray is not None:
-            diff = cv2.absdiff(gray, prev_gray)
-            score = float(np.mean(diff))
-            t = idx / fps
-            if score >= threshold:
-                cuts.append(t)
-
-        prev_gray = gray
-        idx += 1
-
-    cap.release()
+    finally:
+        cap.release()
 
     # 生成 clip 列表
     cuts = sorted(set([c for c in cuts if 0.0 <= c <= duration]))
